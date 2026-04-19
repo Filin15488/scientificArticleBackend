@@ -21,20 +21,18 @@ class InfluxClient(
     private val writeApi = client.getWriteKotlinApi()
 
     suspend fun insertData(sensorCode: String, sensor: Sensor, temperatureValue: Double, time: Instant) {
-        client.use {
-            when(sensor.type) {
-                SensorType.TEMPERATURE -> {
-                    val temperatureRecord = TemperatureRecord(
-                        sensorCode = sensorCode,
-                        model = sensor.model,
-                        location = sensor.location,
-                        temperatureValue = temperatureValue,
-                        time = time
-                    )
-                    writeApi.writeMeasurement(temperatureRecord, WritePrecision.NS)
-                }
+        when (sensor.type) {
+            SensorType.TEMPERATURE -> {
+                val temperatureRecord = TemperatureRecord(
+                    sensorCode = sensorCode,
+                    model = sensor.model,
+                    location = sensor.location,
+                    temperatureValue = temperatureValue,
+                    time = time
+                )
+                writeApi.writeMeasurement(temperatureRecord, WritePrecision.NS)
             }
-
         }
+
     }
 }
