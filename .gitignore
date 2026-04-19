@@ -40,3 +40,4 @@ out/
 
 .env
 /docker/
+/logs/

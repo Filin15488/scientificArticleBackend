@@ -18,6 +18,7 @@ class RestService(
 
     fun uploadTemperature(request: UploadTemperatureRequest) {
         val sensor = sensorsConfig.sensors[request.sensorCode]
+        logger.info("${request.sensorCode} send request $request")
         sensor?.let {
             runBlocking {
                 influxClient.insertData(
