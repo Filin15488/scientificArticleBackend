@@ -1,3 +1,16 @@
 spring:
   application:
     name: scientificArticle
+
+influx:
+  token: ${INFLUX_TOKEN}
+  bucket: ${DOCKER_INFLUXDB_INIT_BUCKET}
+  org: ${DOCKER_INFLUXDB_INIT_ORG}
+  url: http://localhost:8086
+
+sensors:
+  room-temp:
+    model: "DS18B20"
+    type: "TEMPERATURE"
+    location: "room"
+
