@@ -1,6 +1,6 @@
-package by.filin.scientificarticle.clients.rest.service
+package by.filin.scientificarticle.solution.service
 
-import by.filin.scientificarticle.clients.rest.model.UploadTemperatureRequest
+import by.filin.scientificarticle.solution.model.UploadTemperatureRequest
 import by.filin.scientificarticle.common.SensorsDataRepository
 import by.filin.scientificarticle.common.sensors.SensorsConfig
 import kotlinx.coroutines.runBlocking

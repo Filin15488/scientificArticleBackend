@@ -13,15 +13,3 @@ sensors:
     model: "DS18B20"
     type: "TEMPERATURE"
     location: "room"
-
-mqtt:
-#  todo: think about this
-  clientId: "SERVER"
-  url: "m2.wqtt.ru"
-  port: 19593
-  user-name: ${MQTT_USER_NAME}
-  password: ${MQTT_PASSWORD}
-  topicPrefix: "sensors"
-  topics:
-    - topic-name: "room-temp"
-      action: "SUBSCRIBE"

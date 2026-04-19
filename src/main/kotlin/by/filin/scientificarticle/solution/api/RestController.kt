@@ -1,7 +1,7 @@
-package by.filin.scientificarticle.clients.rest.api
+package by.filin.scientificarticle.solution.api
 
-import by.filin.scientificarticle.clients.rest.model.UploadTemperatureRequest
-import by.filin.scientificarticle.clients.rest.service.RestService
+import by.filin.scientificarticle.solution.model.UploadTemperatureRequest
+import by.filin.scientificarticle.solution.service.RestService
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestBody

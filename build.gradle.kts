@@ -35,9 +35,6 @@ dependencies {
     implementation("org.apache.logging.log4j:log4j-api:2.25.2")
     implementation("org.apache.logging.log4j:log4j-api-kotlin:1.5.0")
     implementation("org.slf4j:jul-to-slf4j:2.0.16")
-
-//    MQTT
-    implementation("org.eclipse.paho:org.eclipse.paho.client.mqttv3:1.2.5")
 }
 
 kotlin {
