@@ -1,16 +1,18 @@
 package by.filin.scientificarticle.clients.rest.service
 
 import by.filin.scientificarticle.clients.rest.model.UploadTemperatureRequest
-import by.filin.scientificarticle.common.influx.InfluxClient
+import by.filin.scientificarticle.common.SensorsDataRepository
 import by.filin.scientificarticle.common.sensors.SensorsConfig
 import kotlinx.coroutines.runBlocking
 import org.apache.logging.log4j.kotlin.Logging
+import org.springframework.beans.factory.annotation.Qualifier
 import org.springframework.stereotype.Service
 import java.time.Instant
 
 @Service
 class RestService(
-    private val influxClient: InfluxClient,
+    @Qualifier("influxRepository")
+    private val influx: SensorsDataRepository,
     private val sensorsConfig: SensorsConfig
 ) {
 
@@ -21,7 +23,7 @@ class RestService(
         logger.info("${request.sensorCode} send request $request")
         sensor?.let {
             runBlocking {
-                influxClient.insertData(
+                influx.insertData(
                     sensorCode = request.sensorCode,
                     sensor = it,
                     temperatureValue = request.value,
