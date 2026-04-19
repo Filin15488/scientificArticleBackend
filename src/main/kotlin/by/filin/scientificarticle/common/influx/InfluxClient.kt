@@ -1,12 +1,12 @@
 package by.filin.scientificarticle.common.influx
 
+import by.filin.scientificarticle.common.sensors.Sensor
+import by.filin.scientificarticle.common.sensors.SensorType
+import by.filin.scientificarticle.common.sensors.model.TemperatureRecord
 import com.influxdb.client.domain.WritePrecision
 import com.influxdb.client.kotlin.InfluxDBClientKotlinFactory
-import com.influxdb.client.write.Point
-import kotlinx.coroutines.runBlocking
 import org.springframework.stereotype.Component
 import java.time.Instant
-import kotlin.random.Random
 
 @Component
 class InfluxClient(
@@ -20,22 +20,21 @@ class InfluxClient(
     )
     private val writeApi = client.getWriteKotlinApi()
 
-//    TODO: remove this later
-    fun insertTestData(offset: Long) {
+    suspend fun insertData(sensorCode: String, sensor: Sensor, temperatureValue: Double, time: Instant) {
         client.use {
-            val point = Point.measurement("DHT11")
-                .addTag("sensor_id", "1")
-                .addTag("location", "room1")
-                .addField("temperature", Random.nextDouble(0.0, 100.0))
-                .addField("humidity", Random.nextDouble(0.0, 100.0))
-                .time(Instant.now().plusSeconds(offset), WritePrecision.NS);
-            runBlocking {
-                writeApi.writePoint(point)
+            when(sensor.type) {
+                SensorType.TEMPERATURE -> {
+                    val temperatureRecord = TemperatureRecord(
+                        sensorCode = sensorCode,
+                        model = sensor.model,
+                        location = sensor.location,
+                        temperatureValue = temperatureValue,
+                        time = time
+                    )
+                    writeApi.writeMeasurement(temperatureRecord, WritePrecision.NS)
+                }
             }
+
         }
-
     }
-
-//    fun insert
-
 }
