@@ -1,5 +1,6 @@
 package by.filin.scientificarticle
 
+import by.filin.scientificarticle.clients.mqtt.common.MqttConfig
 import by.filin.scientificarticle.common.influx.InfluxConfig
 import by.filin.scientificarticle.common.sensors.SensorsConfig
 import org.springframework.boot.autoconfigure.SpringBootApplication
@@ -10,6 +11,7 @@ import org.springframework.boot.runApplication
 @EnableConfigurationProperties(
     InfluxConfig::class,
     SensorsConfig::class,
+    MqttConfig::class,
 )
 class ScientificArticleApplication
 
