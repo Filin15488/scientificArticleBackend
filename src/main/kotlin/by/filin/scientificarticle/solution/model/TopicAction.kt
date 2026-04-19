@@ -1,4 +1,4 @@
-package by.filin.scientificarticle.clients.mqtt.model
+package by.filin.scientificarticle.solution.model
 
 enum class TopicAction {
     SUBSCRIBE,

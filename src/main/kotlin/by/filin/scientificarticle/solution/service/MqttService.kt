@@ -1,7 +1,7 @@
-package by.filin.scientificarticle.clients.mqtt.service
+package by.filin.scientificarticle.solution.service
 
-import by.filin.scientificarticle.clients.mqtt.common.MqttConfig
-import by.filin.scientificarticle.clients.mqtt.model.TopicAction
+import by.filin.scientificarticle.solution.common.MqttConfig
+import by.filin.scientificarticle.solution.model.TopicAction
 import jakarta.annotation.PostConstruct
 import jakarta.annotation.PreDestroy
 import org.apache.logging.log4j.kotlin.Logging
@@ -14,7 +14,7 @@ import java.nio.charset.StandardCharsets
 @Service
 class MqttService(
     private val config: MqttConfig,
-    private val mqttDispatcher: MqttDispatcher,
+    private val mqttCallback: MqttClientCallback,
 ) {
     companion object : Logging
 
@@ -38,7 +38,7 @@ class MqttService(
         }
 
 
-        client.setCallback(mqttDispatcher)
+        client.setCallback(mqttCallback)
 
         client.connect(options)
         subscribeToTopics()

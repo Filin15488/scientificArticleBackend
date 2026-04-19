@@ -1,6 +1,6 @@
-package by.filin.scientificarticle.clients.mqtt.common
+package by.filin.scientificarticle.solution.common
 
-import by.filin.scientificarticle.clients.mqtt.model.TopicAction
+import by.filin.scientificarticle.solution.model.TopicAction
 import org.springframework.boot.context.properties.ConfigurationProperties
 
 @ConfigurationProperties(prefix = "mqtt")

@@ -15,7 +15,6 @@ sensors:
     location: "room"
 
 mqtt:
-#  todo: think about this
   clientId: "SERVER"
   url: "m2.wqtt.ru"
   port: 19593
